@@ -1,0 +1,104 @@
+{
+  "evaluation_label": "Internal Test Evaluation",
+  "model_name": "EfficientNetB0",
+  "model_version": "1.0.0-efficientnetb0-tf",
+  "test_images": 1009,
+  "split_name": "test (MD5-deduplicated, held out)",
+  "patient_independent": false,
+  "clinical_validation": false,
+  "accuracy": 0.9703,
+  "balanced_accuracy": 0.9701,
+  "macro_precision": 0.9701,
+  "macro_recall": 0.9701,
+  "macro_f1": 0.9701,
+  "class_names": [
+    "Glioma",
+    "Meningioma",
+    "No Tumor",
+    "Pituitary"
+  ],
+  "confusion_matrix": [
+    [
+      237,
+      5,
+      0,
+      1
+    ],
+    [
+      4,
+      233,
+      4,
+      4
+    ],
+    [
+      1,
+      4,
+      255,
+      0
+    ],
+    [
+      0,
+      6,
+      1,
+      254
+    ]
+  ],
+  "per_class": {
+    "Glioma": {
+      "precision": 0.9793,
+      "recall": 0.9753,
+      "specificity": 0.9935,
+      "f1_score": 0.9773,
+      "support": 243,
+      "true_positives": 237,
+      "false_negatives": 6,
+      "false_positives": 5,
+      "true_negatives": 761
+    },
+    "Meningioma": {
+      "precision": 0.9395,
+      "recall": 0.951,
+      "specificity": 0.9804,
+      "f1_score": 0.9452,
+      "support": 245,
+      "true_positives": 233,
+      "false_negatives": 12,
+      "false_positives": 15,
+      "true_negatives": 749
+    },
+    "No Tumor": {
+      "precision": 0.9808,
+      "recall": 0.9808,
+      "specificity": 0.9933,
+      "f1_score": 0.9808,
+      "support": 260,
+      "true_positives": 255,
+      "false_negatives": 5,
+      "false_positives": 5,
+      "true_negatives": 744
+    },
+    "Pituitary": {
+      "precision": 0.9807,
+      "recall": 0.9732,
+      "specificity": 0.9933,
+      "f1_score": 0.9769,
+      "support": 261,
+      "true_positives": 254,
+      "false_negatives": 7,
+      "false_positives": 5,
+      "true_negatives": 743
+    }
+  },
+  "tumor_vs_no_tumor": {
+    "true_positives": 744,
+    "false_negatives": 5,
+    "false_positives": 5,
+    "true_negatives": 255,
+    "sensitivity": 0.9933,
+    "specificity": 0.9808,
+    "false_negative_rate": 0.0067
+  },
+  "evaluated_at_utc": "2026-12-24 06:45:11 UTC",
+  "evaluation_seconds": 44.63,
+  "note": "Internal held-out test metrics from an MD5-deduplicated random split without patient identifiers. Not clinically validated."
+}

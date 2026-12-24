@@ -1,0 +1,35 @@
+{
+  "method": "Post-hoc Temperature Scaling (Guo et al., ICML 2017)",
+  "fit_split": "validation (n=1009, locked test set never touched)",
+  "temperature": 1.1609,
+  "nll_before": 0.0881,
+  "nll_after": 0.0864,
+  "before": {
+    "accuracy": 0.9703,
+    "ece": 0.0101,
+    "mean_conf_all": 0.9781,
+    "mean_conf_correct": 0.9836,
+    "mean_conf_wrong": 0.7979,
+    "pct_ge_99": 78.3,
+    "pct_ge_95": 89.0,
+    "n_wrong": 30
+  },
+  "after": {
+    "accuracy": 0.9703,
+    "ece": 0.0094,
+    "mean_conf_all": 0.9718,
+    "mean_conf_correct": 0.978,
+    "mean_conf_wrong": 0.7701,
+    "pct_ge_99": 72.15,
+    "pct_ge_95": 85.83,
+    "n_wrong": 30
+  },
+  "class_names": [
+    "Glioma",
+    "Meningioma",
+    "No Tumor",
+    "Pituitary"
+  ],
+  "argmax_preserved": true,
+  "fitted_at_utc": "2026-12-24 08:44:52 UTC"
+}

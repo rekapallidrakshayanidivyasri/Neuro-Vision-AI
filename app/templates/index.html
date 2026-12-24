@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroVision AI — AI-Powered Brain MRI Analysis</title>
+  <meta name="description" content="An explainable deep learning research platform for brain MRI classification using EfficientNetB0, Grad-CAM visualization, and probability analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=5" />
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="NeuroVision AI Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#nvGrad)"/>
+            <path d="M18 8.5C13.2 8.5 9.8 11.9 9.8 16.4C9.8 19.3 11.1 21.8 13.1 23.4V26.2C13.1 26.9 13.6 27.5 14.4 27.5H21.6C22.4 27.5 22.9 26.9 22.9 26.2V23.4C24.9 21.8 26.2 19.3 26.2 16.4C26.2 11.9 22.8 8.5 18 8.5Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M18 8.5V27.5" stroke="#5EEAD4" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 2.2"/>
+            <circle cx="14" cy="16" r="1.7" fill="#5EEAD4"/>
+            <circle cx="22" cy="16" r="1.7" fill="#5EEAD4"/>
+            <path d="M14 16L18 19.2L22 16" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="nvGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0B1F3A"/>
+                <stop offset="0.58" stop-color="#0F5CC0"/>
+                <stop offset="1" stop-color="#0D9488"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">NeuroVision <span class="brand-ai">AI</span></span>
+          <span class="brand-tagline">Brain MRI Analysis</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#analysis" class="nav-link" data-nav="analysis">MRI Analysis</a>
+        <a href="#performance" class="nav-link" data-nav="performance">Model Performance</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-nav="analysis">Analyze MRI</button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pages-shell">
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-view active" data-page="home" aria-label="Home page">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="pulse-dot"></span>
+              Research Prototype &middot; Explainable Deep Learning
+            </div>
+            <p class="hero-kicker">NeuroVision AI</p>
+            <h1 class="hero-title">AI-Powered Brain MRI Analysis</h1>
+            <p class="hero-desc">
+              An explainable deep learning research platform for brain MRI classification
+              using EfficientNetB0, Grad-CAM visualization and probability analysis.
+            </p>
+
+            <div class="hero-cta">
+              <button type="button" class="btn btn-primary btn-lg" data-nav="analysis">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Next: Analyze MRI Scan &rarr;
+              </button>
+            </div>
+
+            <div class="hero-badges">
+              <span class="mini-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                In-Memory Privacy
+              </span>
+              <span class="mini-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+                4-Class Classification
+              </span>
+              <span class="mini-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                Grad-CAM Heatmaps
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-visual-card">
+              <img src="{{ url_for('static', filename='img/hero_mri.jpg') }}" alt="Illustrative axial brain MRI visualization" class="hero-mri-img" />
+              <div class="hero-visual-caption">
+                <span class="caption-dot"></span>
+                Illustrative Brain MRI Visualization &middot; Not a patient scan result
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="slide-footer">
+          <span class="slide-indicator">Page 1 of 3 &middot; <strong>Home</strong></span>
+          <div class="slide-nav-btns">
+            <button type="button" class="btn btn-primary" data-nav="analysis">Next: MRI Analysis &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: MRI ANALYSIS (UPLOAD + RESULTS DASHBOARD) -->
+    <section id="page-analysis" class="page-view" data-page="analysis" aria-label="MRI Analysis page">
+      <div class="section section-light page-top-pad">
+        <div class="container">
+          <div class="section-header center">
+            <span class="section-tag">MRI Upload &amp; AI Analysis</span>
+            <h2>Upload MRI Scan</h2>
+            <p>
+              Select a single brain MRI slice or multiple slices for independent AI classification,
+              probability breakdown, Grad-CAM explanation, and downloadable PDF reporting.
+            </p>
+          </div>
+
+          <!-- Optional Patient / Case Details at top of MRI Analysis page -->
+          <div class="patient-form-card patient-form-wide card" aria-label="Patient and scan details">
+            <div class="patient-form-head">
+              <span class="patient-form-title">Patient / Scan Details</span>
+              <span class="patient-privacy-badge">Optional &middot; Session only</span>
+            </div>
+            <div class="patient-form-grid">
+              <label class="pf-field pf-name">
+                <span>Patient Name</span>
+                <input type="text" id="patientName" maxlength="80" placeholder="Enter name or Case ID" autocomplete="off" />
+              </label>
+              <label class="pf-field pf-phone">
+                <span>Phone Number</span>
+                <input type="tel" id="patientPhone" maxlength="20" placeholder="e.g., +91 98765 43210" autocomplete="off" />
+              </label>
+              <label class="pf-field pf-age">
+                <span>Age</span>
+                <input type="number" id="patientAge" min="0" max="120" step="1" placeholder="Years" />
+              </label>
+              <label class="pf-field pf-gender">
+                <span>Gender</span>
+                <select id="patientGender">
+                  <option value="">Select</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </label>
+              <label class="pf-field pf-date">
+                <span>Date</span>
+                <input type="date" id="scanDate" />
+              </label>
+              <label class="pf-field pf-time">
+                <span>Time</span>
+                <input type="time" id="scanTime" />
+              </label>
+            </div>
+          </div>
+
+          <div class="upload-shell card">
+            <div class="upload-mode-bar" role="tablist" aria-label="Upload mode">
+              <button type="button" class="mode-tab active" data-mode="single" role="tab" aria-selected="true">
+                Single MRI Image
+              </button>
+              <button type="button" class="mode-tab" data-mode="multi" role="tab" aria-selected="false">
+                Multi-Slice Analysis (up to {{ max_multi_slice }})
+              </button>
+            </div>
+
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drag and drop MRI image here or click to browse">
+              <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden />
+              <div class="dropzone-content" id="dropzoneEmpty">
+                <div class="upload-icon-wrap">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <h3 id="dropzoneTitle">Drag and drop your MRI image here</h3>
+                <p class="dropzone-sub">or click below to select a file from your device</p>
+                <button type="button" class="btn btn-primary" id="browseBtn">Browse Files</button>
+                <p class="format-note">
+                  Supported formats: <strong>{{ allowed_extensions | join(', ') }}</strong> &middot;
+                  Max {{ max_file_size_mb }} MB per image &middot; Processed in memory only (not permanently stored).
+                </p>
+                <p class="format-disclaimer">
+                  Note: 2D image formats only (PNG, JPG, JPEG). DICOM and 3D MRI volumes are not claimed or supported by this prototype.
+                </p>
+              </div>
+
+              <div class="preview-wrap hidden" id="previewWrap">
+                <div id="previewGrid" class="preview-grid"></div>
+                <div class="preview-meta" id="previewMeta"></div>
+              </div>
+            </div>
+
+            <div class="alert alert-error hidden" id="uploadError" role="alert"></div>
+
+            <div class="upload-actions">
+              <button type="button" class="btn btn-ghost hidden" id="removeBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                Remove Image
+              </button>
+              <button type="button" class="btn btn-primary btn-lg" id="analyzeBtn" disabled>
+                <span class="btn-label">Analyze MRI</span>
+                <span class="spinner hidden" id="analyzeSpinner"></span>
+              </button>
+            </div>
+
+            <div class="loading-bar hidden" id="loadingPanel">
+              <div class="loading-track"><div class="loading-fill"></div></div>
+              <p>Running EfficientNetB0 inference &amp; computing Grad-CAM attribution...</p>
+            </div>
+
+            <div class="inline-disclaimer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span>{{ disclaimer_text }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Area inside MRI Analysis Page -->
+      <div class="section results-section">
+        <div class="container">
+          <div class="section-header" id="resultsHeadingWrap">
+            <span class="section-tag">AI Results Dashboard</span>
+            <h2>Analysis Results</h2>
+            <p>Review actual model predictions, four-class probability distribution, experimental review flag, Grad-CAM attribution, and structured summary.</p>
+          </div>
+
+          <!-- Empty state before first upload -->
+          <div class="empty-state card" id="analysisEmpty">
+            <div class="empty-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="4"/><path d="M3 9h2M19 9h2M3 15h2M19 15h2"/></svg>
+            </div>
+            <h3>No MRI Scan Analyzed Yet</h3>
+            <p>Upload a PNG, JPG, or JPEG brain MRI image above and click <strong>Analyze MRI</strong> to view real EfficientNetB0 outputs here.</p>
+          </div>
+
+          <!-- Multi-Slice Summary Dashboard -->
+          <div id="multiResults" class="multi-section hidden">
+            <div class="multi-kpi-grid">
+              <div class="kpi-card card">
+                <span class="kpi-label">Total Slices Analyzed</span>
+                <strong class="kpi-value" id="msTotal">0</strong>
+              </div>
+              <div class="kpi-card card kpi-warn">
+                <span class="kpi-label">Flagged Slices</span>
+                <strong class="kpi-value" id="msFlagged">0</strong>
+              </div>
+              <div class="kpi-card card kpi-ok">
+                <span class="kpi-label">Not Flagged (Rule)</span>
+                <strong class="kpi-value" id="msUnflagged">0</strong>
+              </div>
+              <div class="kpi-card card">
+                <span class="kpi-label">Processing Errors</span>
+                <strong class="kpi-value" id="msErrors">0</strong>
+              </div>
+            </div>
+
+            <div class="card multi-chart-card">
+              <div class="card-head">
+                <h3>Confidence Across Uploaded Slices</h3>
+                <span class="pill-note">Experimental {{ confidence_threshold_pct }}% threshold reference line</span>
+              </div>
+              <div id="multiConfidenceChart" class="svg-chart-wrap"></div>
+              <p class="muted-note">Each slice is analyzed independently. Individual slice predictions do not establish a confirmed patient-level diagnosis.</p>
+            </div>
+
+            <div class="card multi-gallery-card" id="msFlaggedGalleryWrap">
+              <div class="card-head">
+                <h3>Flagged Slice Gallery</h3>
+                <span class="pill-note">Click any slice to inspect its full dashboard &amp; Grad-CAM</span>
+              </div>
+              <div id="msFlaggedGallery" class="slice-gallery"></div>
+            </div>
+
+            <div class="card table-card">
+              <div class="card-head">
+                <h3>Slice-Wise Predictions</h3>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Filename</th>
+                      <th>Predicted Class</th>
+                      <th>Model Confidence</th>
+                      <th>Review Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="msTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="msErrorsList" class="alert alert-error hidden"></div>
+          </div>
+
+          <!-- Single-Slice Detailed Results Dashboard -->
+          <div id="analysisResults" class="results-dashboard hidden">
+            <div class="patient-summary-bar card hidden" id="patientSummaryBar"></div>
+            <div class="review-status-strip card" id="topReviewStrip">
+              <div class="rss-left">
+                <span class="rss-label">REVIEW STATUS</span>
+                <strong class="rss-title" id="topReviewTitle">&mdash;</strong>
+                <span class="rss-reason" id="topReviewReason"></span>
+              </div>
+              <span class="status-chip warn" id="topReviewBadge">Pending</span>
+            </div>
+            <div class="overview-grid">
+              <div class="stat-card card">
+                <span class="stat-label">Predicted Class</span>
+                <strong class="stat-value" id="resClass">&mdash;</strong>
+                <span class="stat-sub" id="resFileMeta"></span>
+              </div>
+              <div class="stat-card card">
+                <span class="stat-label">Model Confidence</span>
+                <strong class="stat-value stat-blue" id="resConfidence">&mdash;</strong>
+                <span class="stat-sub">Softmax score (not diagnostic accuracy)</span>
+              </div>
+              <div class="stat-card card review-card" id="resReviewCard">
+                <span class="stat-label">Review Status</span>
+                <strong class="stat-value review-value" id="resReviewStatus">&mdash;</strong>
+                <span class="stat-sub" id="resReviewReason"></span>
+              </div>
+              <div class="stat-card card">
+                <span class="stat-label">Report Export</span>
+                <div class="export-slot">
+                  <button type="button" class="btn btn-primary btn-sm btn-block" id="downloadPdfBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download PDF Report
+                  </button>
+                </div>
+                <span class="stat-sub" id="resTimestamp"></span>
+              </div>
+            </div>
+
+            <div class="flag-banner" id="flagBanner">
+              <div class="flag-banner-icon" id="flagBannerIcon">!</div>
+              <div>
+                <strong id="flagBannerTitle">Review Status</strong>
+                <p id="flagBannerText"></p>
+                <small>{{ threshold_disclaimer }}</small>
+              </div>
+            </div>
+
+            <div class="charts-grid">
+              <div class="card prob-card">
+                <div class="card-head">
+                  <div>
+                    <h3>Probability Distribution</h3>
+                    <p class="card-sub">Full-precision model outputs across all four supported classes</p>
+                  </div>
+                  <span class="pill-note">Actual Softmax Scores</span>
+                </div>
+                <div id="probBars" class="prob-bars"></div>
+              </div>
+
+              <div class="card gauge-card">
+                <div class="card-head">
+                  <h3>Model Confidence</h3>
+                </div>
+                <div class="gauge-wrap">
+                  <svg class="gauge-svg" viewBox="0 0 200 200" aria-label="Model Confidence Gauge">
+                    <circle class="gauge-track" cx="100" cy="100" r="80" />
+                    <circle class="gauge-progress" id="gaugeProgress" cx="100" cy="100" r="80" stroke-dasharray="502.65" stroke-dashoffset="502.65" />
+                  </svg>
+                  <div class="gauge-center">
+                    <strong id="gaugePercent">0.0%</strong>
+                    <span id="gaugeClass">&mdash;</span>
+                  </div>
+                </div>
+                <p class="gauge-note">
+                  Confidence reflects how strongly the model favored this class mathematically.
+                  <strong>It is not diagnostic accuracy or proof that the prediction is correct.</strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="card gradcam-card">
+              <div class="card-head">
+                <div>
+                  <h3>Grad-CAM Visualization</h3>
+                  <p class="card-sub">Side-by-side comparison of the aligned MRI input and gradient-weighted class activation map</p>
+                </div>
+                <span class="pill-note" id="gradcamBadge">Explainable AI</span>
+              </div>
+
+              <div class="gradcam-grid">
+                <figure class="viewer-box">
+                  <div class="viewer-img-wrap">
+                    <img id="resOrigImg" alt="Original preprocessed MRI image" />
+                    <button type="button" class="expand-btn" data-target="orig" title="Expand Original MRI">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                      Expand
+                    </button>
+                  </div>
+                  <figcaption><strong>Original MRI Image</strong> &middot; ROI-cropped 224&times;224 model input view</figcaption>
+                </figure>
+
+                <figure class="viewer-box">
+                  <div class="viewer-img-wrap">
+                    <img id="resGradcamImg" alt="Grad-CAM heatmap overlay on brain MRI" />
+                    <button type="button" class="expand-btn" data-target="gradcam" id="expandGradcamBtn" title="Expand Grad-CAM Visualization">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                      Expand
+                    </button>
+                  </div>
+                  <figcaption><strong>Grad-CAM Visualization</strong> &middot; Warm tones denote stronger model influence</figcaption>
+                </figure>
+              </div>
+
+              <div class="heatmap-legend">
+                <span class="legend-label">Low influence</span>
+                <div class="legend-bar"></div>
+                <span class="legend-label">High influence</span>
+              </div>
+              <p class="explain-note">
+                <strong>Important:</strong> Grad-CAM highlights image regions that influenced the EfficientNetB0
+                prediction. It is <strong>not</strong> a confirmed tumor location, segmentation mask, or lesion measurement.
+              </p>
+            </div>
+
+            <div class="card summary-card">
+              <div class="card-head">
+                <div>
+                  <h3>AI Analysis Summary</h3>
+                  <p class="card-sub">Dynamically generated from actual model outputs only</p>
+                </div>
+                <span class="pill-note">No Clinical Diagnosis</span>
+              </div>
+              <div id="resSummary" class="summary-body"></div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span class="slide-indicator">Page 2 of 3 &middot; <strong>MRI Analysis</strong></span>
+            <div class="slide-nav-btns">
+              <button type="button" class="btn btn-secondary" data-nav="home">&larr; Back: Home</button>
+              <button type="button" class="btn btn-primary" data-nav="performance">Next: Model Performance &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: MODEL PERFORMANCE -->
+    <section id="page-performance" class="page-view" data-page="performance" aria-label="Model Performance page">
+      <div class="section section-light page-top-pad">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Internal Test Evaluation</span>
+            <h2>Model Performance</h2>
+            <p>
+              Verified evaluation metrics computed on the strictly held-out internal test split
+              ({{ model_name }} transfer learning). <strong>Not clinically validated.</strong>
+            </p>
+          </div>
+
+          {% if eval_results %}
+          <div class="kpi-grid-4">
+            <div class="kpi-card card">
+              <span class="kpi-label">Internal Test Accuracy</span>
+              <strong class="kpi-value stat-blue">{{ '%.2f' % (eval_results.accuracy * 100) }}%</strong>
+              <span class="kpi-sub">Held-out test split</span>
+            </div>
+            <div class="kpi-card card">
+              <span class="kpi-label">Macro F1-Score</span>
+              <strong class="kpi-value">{{ '%.2f' % (eval_results.macro_f1 * 100) }}%</strong>
+              <span class="kpi-sub">Unweighted across 4 classes</span>
+            </div>
+            <div class="kpi-card card">
+              <span class="kpi-label">Balanced Accuracy</span>
+              <strong class="kpi-value">{{ '%.2f' % (eval_results.balanced_accuracy * 100) }}%</strong>
+              <span class="kpi-sub">Mean per-class recall</span>
+            </div>
+            <div class="kpi-card card">
+              <span class="kpi-label">Test Images</span>
+              <strong class="kpi-value">{{ eval_results.test_images }}</strong>
+              <span class="kpi-sub">MD5-deduplicated split</span>
+            </div>
+          </div>
+
+          <div class="perf-visual-grid">
+            <div class="card perf-img-card">
+              <h3>Confusion Matrix</h3>
+              <p class="card-sub">Internal Test Evaluation &middot; True vs predicted labels</p>
+              {% if has_confusion_matrix %}
+              <img src="{{ url_for('confusion_matrix_asset') }}" alt="Confusion Matrix for EfficientNetB0 internal test set" class="perf-img" />
+              {% else %}
+              <p class="muted-note">Not generated yet.</p>
+              {% endif %}
+            </div>
+
+            <div class="card perf-img-card">
+              <h3>Training &amp; Validation Curves</h3>
+              <p class="card-sub">Transfer learning convergence across epochs</p>
+              {% if has_training_curves %}
+              <img src="{{ url_for('training_curves_asset') }}" alt="Training and validation loss and accuracy curves" class="perf-img" />
+              {% else %}
+              <p class="muted-note">Not generated yet.</p>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="card table-card">
+            <div class="card-head">
+              <div>
+                <h3>Class-Wise Performance (Internal Test Evaluation)</h3>
+                <p class="card-sub">Precision, Recall, Specificity, and F1-Score per tumor category</p>
+              </div>
+              <span class="pill-note">Model: {{ model_name }}</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Class</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>Specificity</th>
+                    <th>F1-Score</th>
+                    <th>Support</th>
+                    <th>FN / FP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for cname, row in eval_results.per_class.items() %}
+                  <tr>
+                    <td><strong>{{ cname }}</strong></td>
+                    <td>{{ '%.2f' % (row.precision * 100) }}%</td>
+                    <td>{{ '%.2f' % (row.recall * 100) }}%</td>
+                    <td>{{ '%.2f' % (row.specificity * 100) }}%</td>
+                    <td><strong>{{ '%.2f' % (row.f1_score * 100) }}%</strong></td>
+                    <td>{{ row.support }}</td>
+                    <td>{{ row.false_negatives }} / {{ row.false_positives }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            <div class="perf-meta-strip">
+              {% if eval_results.tumor_vs_no_tumor %}
+              <span><strong>Tumor Sensitivity:</strong> {{ '%.2f' % (eval_results.tumor_vs_no_tumor.sensitivity * 100) }}% (FN: {{ eval_results.tumor_vs_no_tumor.false_negatives }})</span>
+              <span><strong>No-Tumor Specificity:</strong> {{ '%.2f' % (eval_results.tumor_vs_no_tumor.specificity * 100) }}% (FP: {{ eval_results.tumor_vs_no_tumor.false_positives }})</span>
+              {% endif %}
+              <span><strong>Evaluated:</strong> {{ eval_results.evaluated_at_utc }}</span>
+            </div>
+          </div>
+          {% else %}
+          <div class="card empty-state" id="perfPending">
+            <h3>Evaluation Not Generated Yet</h3>
+            <p>Training/evaluation is still running or has not saved <code>models/evaluation_results.json</code> yet. Refresh once evaluation completes to view actual metrics.</p>
+          </div>
+          {% endif %}
+
+          <div class="card limitations-strip">
+            <h4>Evaluation Limitations</h4>
+            <p>
+              Results represent an <strong>Internal Test Evaluation</strong> on a public 2D brain MRI dataset
+              with MD5 deduplication. Because patient identifiers are unavailable in the source dataset,
+              strict patient-independent evaluation cannot be guaranteed. No external multi-hospital or clinical
+              validation has been performed.
+            </p>
+          </div>
+
+          <div class="slide-footer">
+            <span class="slide-indicator">Page 3 of 3 &middot; <strong>Model Performance</strong></span>
+            <div class="slide-nav-btns">
+              <button type="button" class="btn btn-secondary" data-nav="analysis">&larr; Back: MRI Analysis</button>
+              <button type="button" class="btn btn-primary" data-nav="home">Back to Home</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persistent Safety & Limitations Banner -->
+    <section class="safety-banner">
+      <div class="container safety-inner">
+        <div class="safety-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div>
+          <h3>Important Safety &amp; Research Disclaimer</h3>
+          <p>{{ disclaimer_text }} It is not clinically validated or approved for hospital deployment or autonomous patient diagnosis.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>NeuroVision AI</strong> &middot; AI-Powered Brain MRI Analysis (Research Prototype)
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#analysis" data-nav="analysis">MRI Analysis</a>
+        <a href="#performance" data-nav="performance">Performance</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Expandable MRI / Grad-CAM -->
+  <div class="modal hidden" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Expanded View</h3>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <img id="modalImg" alt="Expanded MRI visualization" />
+      <p id="modalCaption" class="muted-note"></p>
+    </div>
+  </div>
+
+  <script>
+    window.NV_CONFIG = {
+      maxFileSizeMb: {{ max_file_size_mb }},
+      maxMultiSlice: {{ max_multi_slice }},
+      confidenceThresholdPct: {{ confidence_threshold_pct }},
+      allowedExtensions: {{ allowed_extensions | tojson }}
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

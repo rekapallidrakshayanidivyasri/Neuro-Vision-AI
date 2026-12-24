@@ -1,0 +1,28 @@
+# Large dataset & cached feature embeddings (do not push to GitHub)
+dataset/Brain Tumor MRI/
+models/efficientnetb0_embeddings_cache.npz
+models/efficientnet_b0_neurovision.h5
+models/efficientnet_b0_neurovision.weights.h5
+*.h5.bak
+
+# Python / pytest caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments & secrets
+.venv/
+venv/
+env/
+.env
+*.pem
+*.key
+
+# OS / editor / logs
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
